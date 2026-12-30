@@ -1,0 +1,42 @@
+name: Update jingqu.m3u
+
+on:
+  schedule:
+    # 每 6 小时检查一次失效直播源并自动更新（GitHub 定时任务可能有延迟）
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-jingqu-m3u
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate and update jingqu.m3u
+        run: python scripts/update_jingqu.py
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jingqu.m3u
+          if git diff --cached --quiet; then
+            echo "jingqu.m3u 无变化"
+          else
+            git commit -m "chore: refresh jingqu.m3u"
+            git push
+          fi
