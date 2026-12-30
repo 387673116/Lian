@@ -113,9 +113,9 @@ https://hlslive1-txy-21.live.cntv.cn/livechina/hsptgy/index.m3u8
 https://hlslive1-txy-21.live.cntv.cn/livechina/drs01/index.m3u8
 #EXTINF:-1 tvg-name="陕西·西安钟楼" group-title="中国",陕西·西安钟楼
 https://hlslive1-txy-21.live.cntv.cn/livechina/blg03/index.m3u8
-#EXTINF:-1 tvg-name="奥地利·皮尔克多夫滑雪场" group-title="奥地利",奥地利·皮尔克多夫滑雪场
+#EXTINF:-1 tvg-name="奥地利·皮尔克多夫滑雪场" group-title="世界景区",奥地利·皮尔克多夫滑雪场
 https://cdn-007.whatsupcams.com/hls/at_fbleiburg01.m3u8
-#EXTINF:-1 tvg-name="波黑·柳布什基滑翔伞机场" group-title="波黑",波黑·柳布什基滑翔伞机场
+#EXTINF:-1 tvg-name="波黑·柳布什基滑翔伞机场" group-title="世界景区",波黑·柳布什基滑翔伞机场
 https://cdn-006.whatsupcams.com/hls/ba_ljubuski01.m3u8
 #EXTINF:-1 tvg-name="克罗地亚·维甘季风帆海滩1" group-title="克罗地亚",克罗地亚·维甘季风帆海滩1
 https://cdn-002.whatsupcams.com/hls/hr_viganj1.m3u8
@@ -153,11 +153,11 @@ https://cdn-001.whatsupcams.com/hls/hrdaruvar.m3u8
 https://cdn-002.whatsupcams.com/hls/hr_kapela02.m3u8
 #EXTINF:-1 tvg-name="克罗地亚·卡佩拉空军博物馆1" group-title="克罗地亚",克罗地亚·卡佩拉空军博物馆1
 https://cdn-004.whatsupcams.com/hls/hr_kapela01.m3u8
-#EXTINF:-1 tvg-name="多米尼加·布恩翁布雷海滩" group-title="多米尼加",多米尼加·布恩翁布雷海滩
+#EXTINF:-1 tvg-name="多米尼加·布恩翁布雷海滩" group-title="世界景区",多米尼加·布恩翁布雷海滩
 https://cdn-007.whatsupcams.com/hls/do_buenhombre03.m3u8
-#EXTINF:-1 tvg-name="希腊·扎金索斯海洋公园" group-title="希腊",希腊·扎金索斯海洋公园
+#EXTINF:-1 tvg-name="希腊·扎金索斯海洋公园" group-title="世界景区",希腊·扎金索斯海洋公园
 https://cdn-005.whatsupcams.com/hls/gr_zakynthos01.m3u8
-#EXTINF:-1 tvg-name="爱尔兰·特拉利Fenit码头" group-title="爱尔兰",爱尔兰·特拉利Fenit码头
+#EXTINF:-1 tvg-name="爱尔兰·特拉利Fenit码头" group-title="世界景区",爱尔兰·特拉利Fenit码头
 https://cdn-004.whatsupcams.com/hls/ie_tralee01.m3u8
 #EXTINF:-1 tvg-name="意大利·盖斯(Plan de Corones)" group-title="意大利",意大利·盖斯(Plan de Corones)
 https://cdn-005.whatsupcams.com/hls/it_gais01.m3u8
@@ -179,11 +179,11 @@ https://cdn-005.whatsupcams.com/hls/it_pietracamela01.m3u8
 https://cdn-002.whatsupcams.com/hls/it_pratiditivo02.m3u8
 #EXTINF:-1 tvg-name="意大利·波利尼亚诺海崖" group-title="意大利",意大利·波利尼亚诺海崖
 https://cdn-002.whatsupcams.com/hls/it_polignano2.m3u8
-#EXTINF:-1 tvg-name="北马其顿·奥赫里德老城" group-title="北马其顿",北马其顿·奥赫里德老城
+#EXTINF:-1 tvg-name="北马其顿·奥赫里德老城" group-title="世界景区",北马其顿·奥赫里德老城
 https://cdn-007.whatsupcams.com/hls/mk_ohrid01.m3u8
-#EXTINF:-1 tvg-name="荷兰·约勒港风车" group-title="荷兰",荷兰·约勒港风车
+#EXTINF:-1 tvg-name="荷兰·约勒港风车" group-title="世界景区",荷兰·约勒港风车
 https://cdn-005.whatsupcams.com/hls/nl_joure02.m3u8
-#EXTINF:-1 tvg-name="荷兰·约勒港" group-title="荷兰",荷兰·约勒港
+#EXTINF:-1 tvg-name="荷兰·约勒港" group-title="世界景区",荷兰·约勒港
 https://cdn-004.whatsupcams.com/hls/nl_joure01.m3u8
 #EXTINF:-1 tvg-name="斯洛文尼亚·科佩尔码头" group-title="斯洛文尼亚",斯洛文尼亚·科佩尔码头
 https://cdn-006.whatsupcams.com/hls/si_koper04.m3u8
