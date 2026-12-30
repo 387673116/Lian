@@ -34,11 +34,25 @@ def country_group(entry: "Entry") -> str:
     """输出时按国家分组：国内统一归「中国」，国外取名称「国家·地名」中的国家前缀。"""
     if entry.group in DOMESTIC_GROUPS:
         return "中国"
-    if entry.group == "世界慢直播" or "·" in entry.name:
-        country = entry.name.split("·", 1)[0].strip()
-        if country and country not in DOMESTIC_GROUPS:
-            return country
+    if entry.group in ("世界慢直播", "世界景区"):
+        if "·" in entry.name:
+            country = entry.name.split("·", 1)[0].strip()
+            if country and country not in DOMESTIC_GROUPS:
+                return country
+        return entry.group
     return entry.group
+
+
+def display_name(entry: "Entry") -> str:
+    """同一国家分类内去掉重复的国家前缀；「中国」保留省份，「世界景区」保留国家名。"""
+    if entry.group in ("中国", "直播中国", "世界景区", "世界慢直播"):
+        return entry.name
+    prefix = entry.group + "·"
+    if entry.name.startswith(prefix):
+        rest = entry.name[len(prefix):].strip()
+        if rest:
+            return rest
+    return entry.name
 
 
 @dataclass
@@ -157,9 +171,10 @@ def build_m3u(entries: list[Entry]) -> str:
         if entry.url in seen_urls:
             continue
         seen_urls.add(entry.url)
-        tvg = clean_attr(entry.name)
+        name = display_name(entry)
+        tvg = clean_attr(name)
         group = clean_attr(entry.group)
-        lines.append(f'#EXTINF:-1 tvg-name="{tvg}" group-title="{group}",{entry.name}')
+        lines.append(f'#EXTINF:-1 tvg-name="{tvg}" group-title="{group}",{name}')
         lines.append(entry.url)
     return "\n".join(lines) + "\n"
 
