@@ -27,6 +27,18 @@ WORKERS = 24
 MAX_READ = 64 * 1024
 SSL_CTX = ssl.create_default_context()
 WHATSUP_RE = re.compile(r"^https://cdn-(\d{3})\.whatsupcams\.com(/.*)$")
+DOMESTIC_GROUPS = {"直播中国", "中国"}
+
+
+def country_group(entry: "Entry") -> str:
+    """输出时按国家分组：国内统一归「中国」，国外取名称「国家·地名」中的国家前缀。"""
+    if entry.group in DOMESTIC_GROUPS:
+        return "中国"
+    if entry.group == "世界慢直播" or "·" in entry.name:
+        country = entry.name.split("·", 1)[0].strip()
+        if country and country not in DOMESTIC_GROUPS:
+            return country
+    return entry.group
 
 
 @dataclass
@@ -164,11 +176,13 @@ def write_summary(total: int, valid: int, updated: int, removed: list[Entry], by
         f"- 切换 CDN：**{updated}** 路",
         f"- 剔除失效：**{len(removed)}** 路",
         "",
-        "| 分组 | 校验前 | 校验后 |",
-        "|---|---:|---:|",
+        "### 校验后分组",
+        "",
+        "| 国家/分组 | 路数 |",
+        "|---|---:|",
     ]
-    for group in sorted(before_group):
-        lines.append(f"| {group} | {before_group[group]} | {by_group.get(group, 0)} |")
+    for group in sorted(by_group):
+        lines.append(f"| {group} | {by_group[group]} |")
     if removed:
         lines += ["", "### 被剔除的频道", ""]
         for e in removed:
@@ -208,22 +222,30 @@ def main() -> int:
     valid_entries = [e for e in checked if e.status in ("ok", "host_updated")]
     removed = [e for e in checked if e.status not in ("ok", "host_updated")]
     updated = [e for e in checked if e.status == "host_updated"]
-    by_group = Counter(e.group for e in valid_entries)
+    valid_orig_group = Counter(e.group for e in valid_entries)
 
     total = len(entries)
     if len(valid_entries) < total * 0.5:
         print(f"安全中止：有效数 {len(valid_entries)}/{total} 低于 50%，可能是网络异常，不覆盖文件", file=sys.stderr)
-        write_summary(total, len(valid_entries), len(updated), removed, by_group, before_group)
+        write_summary(total, len(valid_entries), len(updated), removed, valid_orig_group, before_group)
         return 2
-    for group, count in before_group.items():
-        if count > 0 and by_group.get(group, 0) == 0:
-            print(f"安全中止：分组 {group} 全部失效（{count} 路），不覆盖文件", file=sys.stderr)
-            write_summary(total, len(valid_entries), len(updated), removed, by_group, before_group)
-            return 2
-    if before_group.get("世界慢直播", 0) > 0 and by_group.get("世界慢直播", 0) < before_group["世界慢直播"] * 0.5:
-        print("安全中止：世界慢直播有效数低于 50%，不覆盖文件", file=sys.stderr)
-        write_summary(total, len(valid_entries), len(updated), removed, by_group, before_group)
+    domestic_total = sum(c for g, c in before_group.items() if g in DOMESTIC_GROUPS)
+    domestic_valid = sum(c for g, c in valid_orig_group.items() if g in DOMESTIC_GROUPS)
+    if domestic_total > 0 and domestic_valid == 0:
+        print(f"安全中止：国内分组全部失效（{domestic_total} 路），不覆盖文件", file=sys.stderr)
+        write_summary(total, len(valid_entries), len(updated), removed, valid_orig_group, before_group)
         return 2
+    foreign_total = total - domestic_total
+    foreign_valid = len(valid_entries) - domestic_valid
+    if foreign_total > 0 and foreign_valid < foreign_total * 0.5:
+        print("安全中止：国外分组有效数低于 50%，不覆盖文件", file=sys.stderr)
+        write_summary(total, len(valid_entries), len(updated), removed, valid_orig_group, before_group)
+        return 2
+
+    # 输出统一按国家分组
+    for e in valid_entries:
+        e.group = country_group(e)
+    by_group = Counter(e.group for e in valid_entries)
 
     new_text = build_m3u(valid_entries)
     changed = new_text != original_text
