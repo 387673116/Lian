@@ -242,9 +242,13 @@ def main() -> int:
         write_summary(total, len(valid_entries), len(updated), removed, valid_orig_group, before_group)
         return 2
 
-    # 输出统一按国家分组
+    # 输出统一按国家分组；少于 6 条的国家合并到「世界景区」
     for e in valid_entries:
         e.group = country_group(e)
+    country_counts = Counter(e.group for e in valid_entries)
+    for e in valid_entries:
+        if e.group != "中国" and country_counts[e.group] < 6:
+            e.group = "世界景区"
     by_group = Counter(e.group for e in valid_entries)
 
     new_text = build_m3u(valid_entries)
