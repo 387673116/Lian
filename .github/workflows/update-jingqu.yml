@@ -2,8 +2,8 @@ name: Update jingqu.m3u
 
 on:
   schedule:
-    # 每 6 小时检查一次失效直播源并自动更新（GitHub 定时任务可能有延迟）
-    - cron: "23 */6 * * *"
+    # 每天北京时间 08:23 检查一次失效直播源并自动更新（GitHub 定时任务可能有延迟）
+    - cron: "23 0 * * *"
   workflow_dispatch:
 
 permissions:
