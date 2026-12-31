@@ -171,10 +171,6 @@ https://cdn-007.whatsupcams.com/hls/it_fornidisopra02.m3u8
 https://cdn-004.whatsupcams.com/hls/it_fornidisopra01.m3u8
 #EXTINF:-1 tvg-name="戈里齐亚全景" group-title="意大利",戈里齐亚全景
 https://cdn-007.whatsupcams.com/hls/it_gorizia05.m3u8
-#EXTINF:-1 tvg-name="彼得拉卡梅拉(大萨索山)" group-title="意大利",彼得拉卡梅拉(大萨索山)
-https://cdn-005.whatsupcams.com/hls/it_pietracamela01.m3u8
-#EXTINF:-1 tvg-name="普拉蒂迪蒂沃(大萨索山)" group-title="意大利",普拉蒂迪蒂沃(大萨索山)
-https://cdn-002.whatsupcams.com/hls/it_pratiditivo02.m3u8
 #EXTINF:-1 tvg-name="波利尼亚诺海崖" group-title="意大利",波利尼亚诺海崖
 https://cdn-002.whatsupcams.com/hls/it_polignano2.m3u8
 #EXTINF:-1 tvg-name="北马其顿·奥赫里德老城" group-title="世界景区",北马其顿·奥赫里德老城
@@ -309,8 +305,6 @@ https://cdn-006.whatsupcams.com/hls/hr_ika01.m3u8
 https://cdn-001.whatsupcams.com/hls/hr_krapina01.m3u8
 #EXTINF:-1 tvg-name="Senj · Panoramic view of Senj…" group-title="克罗地亚",Senj · Panoramic view of Senj…
 https://cdn-007.whatsupcams.com/hls/hr_senj05.m3u8
-#EXTINF:-1 tvg-name="Delnice Panorama · Town and F…" group-title="克罗地亚",Delnice Panorama · Town and F…
-https://cdn-004.whatsupcams.com/hls/hr_delnice01.m3u8
 #EXTINF:-1 tvg-name="Đakovo Cathedral Sv. Petra" group-title="克罗地亚",Đakovo Cathedral Sv. Petra
 https://cdn-008.whatsupcams.com/hls/hr_djakovo01.m3u8
 #EXTINF:-1 tvg-name="Senj riva · seafront · Croatia" group-title="克罗地亚",Senj riva · seafront · Croatia
@@ -511,8 +505,6 @@ https://cdn-007.whatsupcams.com/hls/hr_jelsa01.m3u8
 https://cdn-006.whatsupcams.com/hls/hr_tkon01.m3u8
 #EXTINF:-1 tvg-name="Nin Queen's Beach · Sand and…" group-title="克罗地亚",Nin Queen's Beach · Sand and…
 https://cdn-007.whatsupcams.com/hls/hr_nin.m3u8
-#EXTINF:-1 tvg-name="Petehovac Mountain Lodge · De…" group-title="克罗地亚",Petehovac Mountain Lodge · De…
-https://cdn-002.whatsupcams.com/hls/hr_petehovac01.m3u8
 #EXTINF:-1 tvg-name="Rijeka Tito Square · The Rječ…" group-title="克罗地亚",Rijeka Tito Square · The Rječ…
 https://cdn-004.whatsupcams.com/hls/hr_rijeka05.m3u8
 #EXTINF:-1 tvg-name="Žnjan Plateau · Split’s New S…" group-title="克罗地亚",Žnjan Plateau · Split’s New S…
@@ -631,8 +623,6 @@ https://cdn-005.whatsupcams.com/hls/it_olbia05.m3u8
 https://cdn-002.whatsupcams.com/hls/it_ponza05.m3u8
 #EXTINF:-1 tvg-name="Marinella beach · Porto Roton…" group-title="意大利",Marinella beach · Porto Roton…
 https://cdn-007.whatsupcams.com/hls/it_olbia03.m3u8
-#EXTINF:-1 tvg-name="BellaRiva restaurant · Triest…" group-title="意大利",BellaRiva restaurant · Triest…
-https://cdn-005.whatsupcams.com/hls/it_trieste02.m3u8
 #EXTINF:-1 tvg-name="Capo Testa * * the beach of 2…" group-title="意大利",Capo Testa * * the beach of 2…
 https://cdn-006.whatsupcams.com/hls/it_santateresa03.m3u8
 #EXTINF:-1 tvg-name="Torre dei Corsari · View from…" group-title="意大利",Torre dei Corsari · View from…
@@ -729,8 +719,6 @@ https://cdn-007.whatsupcams.com/hls/it_bibione11.m3u8
 https://cdn-007.whatsupcams.com/hls/it_giba01.m3u8
 #EXTINF:-1 tvg-name="Caorle Ponente · View from Ma…" group-title="意大利",Caorle Ponente · View from Ma…
 https://cdn-007.whatsupcams.com/hls/it_caorle11.m3u8
-#EXTINF:-1 tvg-name="Cala Gavetta · La Maddalena…" group-title="意大利",Cala Gavetta · La Maddalena…
-https://cdn-007.whatsupcams.com/hls/it_lamaddalena03.m3u8
 #EXTINF:-1 tvg-name="Isole dello Stagnone · Duoton…" group-title="意大利",Isole dello Stagnone · Duoton…
 https://cdn-008.whatsupcams.com/hls/it_trapani01.m3u8
 #EXTINF:-1 tvg-name="Putzu Idu · CALA SALINE · Sar…" group-title="意大利",Putzu Idu · CALA SALINE · Sar…
