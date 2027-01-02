@@ -1,0 +1,35 @@
+name: Update zhibo.m3u
+on:
+  schedule:
+    # 每天北京时间 18:00 采集并校验央视/卫视/少儿频道（GitHub 定时任务可能有延迟）
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update-zhibo-m3u
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch and validate zhibo.m3u
+        run: python scripts/update_zhibo.py
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tv/zhibo.m3u
+          if git diff --cached --quiet; then
+            echo "tv/zhibo.m3u 无变化"
+          else
+            git commit -m "chore: refresh tv/zhibo.m3u"
+            git push
+          fi

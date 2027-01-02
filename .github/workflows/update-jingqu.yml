@@ -33,10 +33,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add jingqu.m3u
+          git add tv/jingqu.m3u
           if git diff --cached --quiet; then
-            echo "jingqu.m3u 无变化"
+            echo "tv/jingqu.m3u 无变化"
           else
-            git commit -m "chore: refresh jingqu.m3u"
+            git commit -m "chore: refresh tv/jingqu.m3u"
             git push
           fi

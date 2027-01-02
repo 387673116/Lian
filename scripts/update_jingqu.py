@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""定时校验并更新 jingqu.m3u：剔除失效的直播源，必要时切换 whatsupcams CDN。"""
+"""定时校验并更新 tv/jingqu.m3u：剔除失效的直播源，必要时切换 whatsupcams CDN。"""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-M3U_PATH = ROOT / "jingqu.m3u"
+M3U_PATH = ROOT / "tv" / "jingqu.m3u"
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
